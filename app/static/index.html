@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Karakterin 3D — Ubah gambar jadi karakter 3D</title>
+    <meta
+      name="description"
+      content="Studio web untuk mengubah gambar 2D menjadi karakter 3D: plush, relief, dan chibi. Tanpa instalasi, langsung di browser."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2367e8f9'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%230d1017'/%3E%3Cpath d='M16 5l9 5v12l-9 5-9-5V10z' fill='none' stroke='url(%23g)' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M7 10l9 5 9-5M16 15v12' fill='none' stroke='url(%23g)' stroke-width='1.4' opacity='.7'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/app.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#67e8f9" />
+                <stop offset="1" stop-color="#a78bfa" />
+              </linearGradient>
+            </defs>
+            <path d="M16 4l10 5.6v12.8L16 28 6 22.4V9.6z" fill="none" stroke="url(#brandGrad)" stroke-width="2" stroke-linejoin="round" />
+            <path d="M6 9.6l10 5.6 10-5.6M16 15.2V28" fill="none" stroke="url(#brandGrad)" stroke-width="1.3" opacity=".65" />
+          </svg>
+        </span>
+        <span class="brand-name">Karakterin<em>3D</em></span>
+      </a>
+      <p class="brand-tag">Gambar 2D → karakter 3D, langsung di browser</p>
+      <nav class="topbar-actions">
+        <button class="ghost-btn" id="btn-help" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1" fill="currentColor"/></svg>
+          Cara pakai
+        </button>
+        <button class="ghost-btn" id="btn-gallery" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          Galeri
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <aside class="sidebar" id="sidebar">
+        <section class="panel panel-upload">
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Unggah gambar">
+            <div class="dropzone-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="6" y="10" width="36" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="17" cy="20" r="3.2" fill="currentColor" opacity=".7"/>
+                <path d="M8 33l9.5-9.5 7 7 5-5L40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M24 4v9M20 8.5L24 4l4 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="dropzone-title">Letakkan gambar di sini</p>
+            <p class="dropzone-sub">atau <span class="link">pilih file</span> · PNG, JPG, WEBP</p>
+            <p class="dropzone-note">maks. 25 MB</p>
+          </div>
+          <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+          <button class="demo-btn" id="btn-demo" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.2H11l-1 8.8 8.5-11.2H12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            Coba dengan gambar contoh
+          </button>
+          <p class="hint">
+            Tips: satu subjek dengan latar polos memberi bentuk 3D paling rapi. Latar transparan (PNG) langsung dipakai.
+          </p>
+        </section>
+
+        <section class="panel" id="project-panel" hidden>
+          <div class="panel-head">
+            <h2>Gambar sumber</h2>
+            <button class="icon-btn" id="btn-remove" type="button" title="Hapus gambar" aria-label="Hapus gambar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <div class="project-preview">
+            <div class="thumb-frame"><img id="preview-img" alt="Pratinjau gambar sumber" /></div>
+            <div class="project-meta">
+              <span class="meta-line" id="preview-dim">—</span>
+              <div class="palette" id="palette"></div>
+            </div>
+          </div>
+          <label class="field">
+            <span class="field-label">Batas tepi <b id="margin-val">3%</b></span>
+            <input type="range" id="margin-range" min="0" max="15" value="3" step="1" />
+          </label>
+          <p class="hint" id="cutout-status">Latar dipotong otomatis.</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Gaya 3D</h2></div>
+          <div class="mode-grid" id="mode-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Pengaturan</h2>
+            <button class="text-btn" id="btn-reset-tune" type="button">Reset</button>
+          </div>
+          <div class="controls" id="tune-controls"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Pencahayaan</h2></div>
+          <div class="light-grid" id="lighting-row"></div>
+        </section>
+      </aside>
+
+      <section class="stage" id="stage" data-theme="studio">
+        <canvas id="viewport"></canvas>
+
+        <div class="stage-top">
+          <div class="badge" id="mode-badge">Belum ada model</div>
+          <div class="toolbar">
+            <button class="tool" id="btn-rotate" type="button" title="Putar otomatis" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="tool" id="btn-wire" type="button" title="Tampilan wireframe" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7"/></svg>
+            </button>
+            <button class="tool" id="btn-reset-view" type="button" title="Reset kamera">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+            <button class="tool" id="btn-shot" type="button" title="Simpan gambar PNG">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 6.5l1.2-2h4.6l1.2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-empty" id="stage-empty">
+          <div class="empty-card">
+            <div class="empty-art">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <defs>
+                  <linearGradient id="emptyGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#67e8f9" />
+                    <stop offset="1" stop-color="#a78bfa" />
+                  </linearGradient>
+                </defs>
+                <path d="M60 14l38 21v42l-38 21-38-21V35z" fill="none" stroke="url(#emptyGrad)" stroke-width="2.2" stroke-linejoin="round" opacity=".9"/>
+                <path d="M22 35l38 21 38-21M60 56v42" fill="none" stroke="url(#emptyGrad)" stroke-width="1.6" opacity=".55"/>
+                <circle cx="60" cy="56" r="7" fill="url(#emptyGrad)" opacity=".9"/>
+              </svg>
+            </div>
+            <h2>Mulai dari sebuah gambar</h2>
+            <p>Unggah karakter favoritmu, lalu pilih gaya 3D. Semua diproses di perangkatmu.</p>
+            <button class="btn btn-primary" id="btn-empty-upload" type="button">Unggah gambar</button>
+          </div>
+        </div>
+
+        <div class="stage-loading" id="stage-loading" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <p id="loading-text">Memproses…</p>
+        </div>
+
+        <div class="stage-bottom">
+          <p class="stage-hint" id="stage-hint">Seret untuk memutar · gulir untuk zoom · klik dua kali untuk fokus</p>
+          <div class="export-row">
+            <button class="btn btn-ghost" id="btn-png" type="button" disabled>Simpan PNG</button>
+            <button class="btn btn-primary" id="btn-glb" type="button" disabled>Unduh model GLB</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="gallery-dialog" class="dialog">
+      <div class="dialog-head">
+        <div>
+          <h2>Galeri</h2>
+          <p>Proyek yang pernah kamu buat di perangkat ini.</p>
+        </div>
+        <button class="icon-btn" data-close type="button" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </dialog>
+
+    <dialog id="help-dialog" class="dialog">
+      <div class="dialog-head">
+        <div>
+          <h2>Cara pakai</h2>
+          <p>Tiga langkah, tanpa instalasi.</p>
+        </div>
+        <button class="icon-btn" data-close type="button" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <ol class="steps">
+        <li><b>Unggah gambar.</b> Subjek tunggal dengan latar polos paling mudah dipotong otomatis.</li>
+        <li><b>Pilih gaya.</b> Plush membuat bentuk boneka, Relief menonjolkan foto, Chibi merangkai karakter humanoid.</li>
+        <li><b>Atur lalu unduh.</b> Geser pengaturan, putar model, simpan PNG atau ekspor GLB untuk Blender, Unity, dan lainnya.</li>
+      </ol>
+      <div class="help-note">
+        <h3>Soal latar</h3>
+        <p>
+          Latar dipotong otomatis dengan segmentasi GrabCut. Kalau ada bagian subjek yang ikut terpotong, geser
+          <b>Batas tepi</b> lebih kecil, atau pakai PNG transparan agar latar tidak perlu ditebak.
+        </p>
+      </div>
+    </dialog>
+
+    <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/static/vendor/three.module.js",
+          "three/addons/": "/static/vendor/addons/"
+        }
+      }
+    </script>
+    <script type="module" src="/static/js/app.js"></script>
+  </body>
+</html>
